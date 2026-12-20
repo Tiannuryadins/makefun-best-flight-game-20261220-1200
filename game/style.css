@@ -1,0 +1,35 @@
+/* Aurora Thermal Shepherd: full-window canvas, no network fonts, no images. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #050914;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 500px at 70% -10%, rgba(64, 255, 190, 0.14), transparent 60%),
+    radial-gradient(900px 600px at 15% 110%, rgba(90, 80, 255, 0.16), transparent 60%),
+    #050914;
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(140, 220, 255, 0.18);
+  cursor: crosshair;
+  touch-action: none;
+}
+#fallback {
+  display: none;
+  color: #cfe9ff;
+  font-size: 18px;
+  padding: 24px;
+}
